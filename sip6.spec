@@ -5,13 +5,12 @@
 Summary:	SIP - Python/C++ Bindings Generator
 Summary(pl.UTF-8):	SIP - generator wiązań Python/C++
 Name:		sip6
-Version:	6.16.1
-Release:	2
+Version:	6.17.3
+Release:	1
 License:	GPL v2
 #Source0Download: https://pypi.org/project/sip/
 Source0:	https://files.pythonhosted.org/packages/source/s/sip/sip-%{version}.tar.gz
-# Source0-md5:	3934e640561d3e9f48f9258ea9d89def
-Patch0:		PyQt5.patch
+# Source0-md5:	db5fd14534ac140b852ac260987f407f
 URL:		https://www.riverbankcomputing.com/software/sip
 BuildRequires:	python3-build
 BuildRequires:	python3-devel >= 1:3.10
@@ -50,7 +49,6 @@ generowania wxPythona - wiązań Pythona do wxWidgets.
 
 %prep
 %setup -q -n sip-%{version}
-%patch -P0 -p1
 
 %build
 %py3_build_pyproject
@@ -107,6 +105,9 @@ rm -rf $RPM_BUILD_ROOT
 %{py3_sitescriptdir}/sipbuild/module/*.py
 %{py3_sitescriptdir}/sipbuild/module/__pycache__
 %{py3_sitescriptdir}/sipbuild/module/source
+%dir %{py3_sitescriptdir}/sipbuild/plugin
+%{py3_sitescriptdir}/sipbuild/plugin/*.py
+%{py3_sitescriptdir}/sipbuild/plugin/__pycache__
 %dir %{py3_sitescriptdir}/sipbuild/tools
 %{py3_sitescriptdir}/sipbuild/tools/*.py
 %{py3_sitescriptdir}/sipbuild/tools/__pycache__
